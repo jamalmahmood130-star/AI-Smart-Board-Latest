@@ -1,0 +1,511 @@
+{
+  "info": {
+    "name": "AI Smart Board",
+    "description": "Run Create account or Sign in first and keep the Postman cookie jar enabled. Use HTTPS in production. Increase the desktop request timeout for Gemini and large recording uploads. Use a test account for Delete actions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "teacher_email",
+      "value": "teacher.test@example.com"
+    },
+    {
+      "key": "teacher_password",
+      "value": "replace-test-password"
+    },
+    {
+      "key": "lecture_id",
+      "value": ""
+    },
+    {
+      "key": "file_id",
+      "value": ""
+    },
+    {
+      "key": "recording_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Create account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Teacher\",\n  \"email\": \"{{teacher_email}}\",\n  \"password\": \"{{teacher_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sign in",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{teacher_email}}\",\n  \"password\": \"{{teacher_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Sign out",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lectures",
+      "item": [
+        {
+          "name": "Create lecture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Intro to Physics\",\n  \"subject\": \"Physics\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) pm.collectionVariables.set(\"lecture_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List recent lectures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures?offset=0"
+          }
+        },
+        {
+          "name": "Get lecture",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}"
+          }
+        },
+        {
+          "name": "Save board",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/board",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": 0,\n  \"document\": {\n    \"schema\": {\n      \"schemaVersion\": 2,\n      \"sequences\": {\n        \"com.tldraw.store\": 5,\n        \"com.tldraw.asset\": 1,\n        \"com.tldraw.camera\": 1,\n        \"com.tldraw.document\": 2,\n        \"com.tldraw.instance\": 26,\n        \"com.tldraw.instance_page_state\": 5,\n        \"com.tldraw.page\": 1,\n        \"com.tldraw.instance_presence\": 6,\n        \"com.tldraw.pointer\": 1,\n        \"com.tldraw.shape\": 4,\n        \"com.tldraw.user\": 1,\n        \"com.tldraw.asset.image\": 6,\n        \"com.tldraw.asset.video\": 5,\n        \"com.tldraw.asset.bookmark\": 2,\n        \"com.tldraw.shape.arrow\": 8,\n        \"com.tldraw.shape.bookmark\": 4,\n        \"com.tldraw.shape.draw\": 5,\n        \"com.tldraw.shape.embed\": 4,\n        \"com.tldraw.shape.frame\": 1,\n        \"com.tldraw.shape.geo\": 14,\n        \"com.tldraw.shape.group\": 0,\n        \"com.tldraw.shape.highlight\": 4,\n        \"com.tldraw.shape.image\": 7,\n        \"com.tldraw.shape.line\": 5,\n        \"com.tldraw.shape.note\": 15,\n        \"com.tldraw.shape.text\": 4,\n        \"com.tldraw.shape.video\": 6,\n        \"com.tldraw.binding.arrow\": 1\n      }\n    },\n    \"store\": {\n      \"document:document\": {\n        \"gridSize\": 10,\n        \"name\": \"\",\n        \"meta\": {},\n        \"id\": \"document:document\",\n        \"typeName\": \"document\"\n      },\n      \"page:sample\": {\n        \"meta\": {},\n        \"id\": \"page:sample\",\n        \"name\": \"Page 1\",\n        \"index\": \"a1\",\n        \"typeName\": \"page\"\n      }\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete lecture",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Files and recordings",
+      "item": [
+        {
+          "name": "Upload notes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/files",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "description": "Select a sample file from your computer."
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) pm.collectionVariables.set(\"file_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List files",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/files"
+          }
+        },
+        {
+          "name": "Fetch file",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/files/{{file_id}}"
+          }
+        },
+        {
+          "name": "Upload WebM or MP4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recordings",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "description": "Select a sample file from your computer."
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) pm.collectionVariables.set(\"recording_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List recordings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recordings"
+          }
+        },
+        {
+          "name": "Get processing state",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recordings/{{recording_id}}"
+          }
+        },
+        {
+          "name": "Download MP4",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recordings/{{recording_id}}/video"
+          }
+        },
+        {
+          "name": "Save transcript",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recordings/{{recording_id}}/transcript",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transcript\": \"Today we studied motion.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Download transcript",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recordings/{{recording_id}}/transcript"
+          }
+        },
+        {
+          "name": "Delete recording",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recordings/{{recording_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recognition, assistant and chemistry",
+      "item": [
+        {
+          "name": "Recognize handwriting PNG",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/recognition",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "description": "Select a sample file from your computer."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ask the assistant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/assistant",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"formula\",\n  \"prompt\": \"What is the relation between force, mass and acceleration?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List periodic elements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/chemistry/elements"
+          }
+        },
+        {
+          "name": "Draw a molecule from SMILES",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Smart-Board",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/lectures/{{lecture_id}}/chemistry/molecule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"smiles\": \"O\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

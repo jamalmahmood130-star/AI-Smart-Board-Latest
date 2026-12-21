@@ -1,0 +1,34 @@
+{
+  "name": "ai-smart-board",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/prepare-assets.cjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/prepare-assets.cjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@tldraw/assets": "5.7.0",
+    "@types/nspell": "^2.1.6",
+    "3dmol": "^3.0.0",
+    "dictionary-en": "^4.0.0",
+    "jspdf": "^4.2.1",
+    "next": "16.5.1",
+    "nspell": "^2.1.5",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tldraw": "5.7.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "jest": "^30.0.0",
+    "typescript": "^5.9.0"
+  }
+}
